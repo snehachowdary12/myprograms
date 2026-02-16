@@ -1,0 +1,73 @@
+package Current;
+
+class Account {
+
+    String holderName;
+    double amount;
+    double interestRate;
+
+    Account(String holderName, double amount, double interestRate) {
+        this.holderName = holderName;
+        this.amount = amount;
+        this.interestRate = interestRate;
+    }
+
+    void processInterest() {
+        double interestValue = amount * interestRate / 100;
+        amount = amount + interestValue;
+        System.out.println(
+            "Name: " + holderName +
+            " | Account: General" +
+            " | Balance: " + amount
+        );
+    }
+}
+
+class SavingsAccount extends Account {
+
+    SavingsAccount(String holderName, double amount) {
+        super(holderName, amount, 6);
+    }
+
+    void processInterest() {
+        double interestValue = amount * interestRate / 100;
+        amount = amount + interestValue;
+        System.out.println(
+            "Name: " + holderName +
+            " | Account: Savings" +
+            " | Balance: " + amount
+        );
+    }
+}
+
+class CurrentAccount extends Account {
+
+    CurrentAccount(String holderName, double amount) {
+        super(holderName, amount, 3);
+    }
+
+    void processInterest() {
+        double interestValue = amount * interestRate / 100;
+        amount = amount + interestValue;
+        System.out.println(
+            "Name: " + holderName +
+            " | Account: Current" +
+            " | Balance: " + amount
+        );
+    }
+}
+
+public class BaseApp {
+
+    public static void main(String[] args) {
+
+        SavingsAccount savingsUser =
+            new SavingsAccount("Sneha", 3000);
+        savingsUser.processInterest();
+
+        CurrentAccount currentUser =
+            new CurrentAccount("Sadineni", 8000);
+        currentUser.processInterest();
+    }
+}
+
