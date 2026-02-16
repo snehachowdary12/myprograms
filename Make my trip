@@ -1,0 +1,49 @@
+package Current;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Makemytrip {
+
+    public static void main(String[] args) {
+
+//        System.setProperty("webdriver.chrome.driver", "path/to/chromedriver.exe");
+
+        WebDriver browser = launchChrome();
+        openWebsite(browser);
+        checkLogo(browser);
+        closeBrowser(browser);
+    }
+
+    static WebDriver launchChrome() {
+        WebDriver driver = (WebDriver) new ChromeDriver();
+        driver.manage().window().maximize();
+        return driver;
+    }
+
+    static void openWebsite(WebDriver driver) {
+        driver.get("https://www.makemytrip.com/");
+    }
+
+    static void checkLogo(WebDriver driver) {
+        try {
+            WebElement logoElement = 
+                driver.findElement(By.xpath("//*[@id=\"header-container\"]/div[1]/a/img"));
+
+            if (logoElement.isDisplayed()) {
+                System.out.println("✅ MakeMyTrip logo is displayed");
+            } else {
+                System.out.println("❌ MakeMyTrip logo is NOT visible");
+            }
+        } catch (Exception e) {
+            System.out.println("❌ Logo element not found on the page");
+        }
+    }
+
+    static void closeBrowser(WebDriver driver) {
+        driver.quit();
+    }
+}
+
